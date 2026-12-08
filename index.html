@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search the weather for any city, town or village in the world.">
+    <title>Weather</title>
+
+    <!-- Apply the saved/OS theme before first paint (prevents a flash) -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = JSON.parse(localStorage.getItem("weather.theme")); } catch (e) {}
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <!-- Fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-weather="default">
+    <main class="card">
+
+        <!-- ============ SEARCH ============ -->
+        <section class="search" role="search">
+            <div class="search__field">
+                <i class="fa-solid fa-magnifying-glass search__icon" aria-hidden="true"></i>
+                <input
+                    id="search-input"
+                    type="text"
+                    placeholder="Search any city, town or village…"
+                    autocomplete="off"
+                    spellcheck="false"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-controls="suggestions"
+                    aria-label="Search a location">
+
+                <!-- Autocomplete dropdown (filled by main.js) -->
+                <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+            </div>
+
+            <button id="locate-btn" class="icon-btn" type="button" title="Use my current location" aria-label="Use my current location">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+
+            <button id="theme-btn" class="icon-btn theme-btn" type="button" title="Switch theme" aria-label="Switch theme">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>   <!-- shown in dark mode -->
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>  <!-- shown in light mode -->
+            </button>
+        </section>
+
+        <!-- Recent searches (filled by main.js) -->
+        <section id="recent" class="recent" hidden aria-label="Recent searches"></section>
+
+        <!-- ============ STATUS MESSAGES ============ -->
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="loader" class="loader" hidden aria-label="Loading"></div>
+
+        <!-- ============ CURRENT WEATHER ============ -->
+        <section id="weather" class="weather" hidden>
+            <header class="weather__header">
+                <h2 id="city" class="weather__city">—</h2>
+                <p id="date" class="weather__date">—</p>
+            </header>
+
+            <div class="weather__main">
+                <img id="weather-icon" class="weather__icon" src="images/clear.png" alt="">
+                <div>
+                    <h1 id="temp" class="weather__temp">--°</h1>
+                    <p id="description" class="weather__desc">—</p>
+                </div>
+            </div>
+
+            <!-- Stats grid -->
+            <div class="stats">
+                <div class="stat">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div><p id="humidity" class="stat__value">--</p><p class="stat__label">Humidity</p></div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-wind"></i>
+                    <div><p id="wind" class="stat__value">--</p><p class="stat__label">Wind</p></div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <div><p id="feels" class="stat__value">--</p><p class="stat__label">Feels like</p></div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <div><p id="pressure" class="stat__value">--</p><p class="stat__label">Pressure</p></div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-sun"></i>
+                    <div><p id="sunrise" class="stat__value">--</p><p class="stat__label">Sunrise</p></div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-moon"></i>
+                    <div><p id="sunset" class="stat__value">--</p><p class="stat__label">Sunset</p></div>
+                </div>
+            </div>
+
+            <!-- 5-day forecast (filled by main.js) -->
+            <h3 class="section-title">5-day forecast</h3>
+            <div id="forecast" class="forecast"></div>
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
