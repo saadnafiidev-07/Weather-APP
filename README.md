@@ -2,6 +2,14 @@
 
 A clean, responsive weather app built with plain HTML, CSS and JavaScript (no frameworks, no build step). Search any city, town or village and get the current conditions plus a 5-day forecast, powered by the [OpenWeatherMap](https://openweathermap.org/) API.
 
+## Preview
+
+<p align="center">
+  <img src="preview.png" alt="Weather App preview: dark mode (left) and light mode (right)" width="720">
+</p>
+
+<p align="center"><em>Dark mode (left) and light mode (right)</em></p>
+
 ## Features
 
 - **Search with autocomplete** – suggestions appear as you type (keyboard navigation supported: ↑ ↓ Enter Esc).
@@ -63,6 +71,7 @@ Weather/
 ├── style.css      # Styles, light/dark tokens and weather themes
 ├── main.js        # Config, API calls, rendering, autocomplete, theme logic
 ├── images/        # Weather icons
+├── preview.png    # Screenshot used in this README
 └── README.md
 ```
 
